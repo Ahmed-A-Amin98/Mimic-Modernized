@@ -1,0 +1,44 @@
+version: '3.8'
+
+services:
+  # Rift Server (Tunneling Service)
+  rift:
+    build:
+      context: ./rift
+      dockerfile: Dockerfile
+    ports:
+      - "51001:51001"
+    environment:
+      - NODE_ENV=development
+      - RIFT_JWT_SECRET=${RIFT_JWT_SECRET:-mimic-dev-secret-1234}
+    volumes:
+      - ./rift:/app
+      - /app/node_modules
+    restart: unless-stopped
+    networks:
+      - mimic-network
+
+  # Web Frontend
+  web:
+    build:
+      context: ./web
+      dockerfile: Dockerfile
+    ports:
+      - "8080:80"
+    volumes:
+      - ./web:/app
+      - /app/node_modules
+    environment:
+      - NODE_ENV=development
+    depends_on:
+      - rift
+    restart: unless-stopped
+    networks:
+      - mimic-network
+
+networks:
+  mimic-network:
+    driver: bridge
+
+volumes:
+  rift-data:

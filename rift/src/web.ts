@@ -15,6 +15,15 @@ app.get("/", (req, res) => {
     res.send("Hai, rifto desu.");
 });
 
+// GET /health. Health check endpoint for monitoring.
+app.get("/health", (req, res) => {
+    res.status(200).json({
+        status: "healthy",
+        timestamp: new Date().toISOString(),
+        uptime: process.uptime()
+    });
+});
+
 // POST /register. Receive a code for the specified public key.
 app.post("/register", async (req, res) => {
     // Check that they provided a public key.

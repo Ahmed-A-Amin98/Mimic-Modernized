@@ -1,6 +1,6 @@
 {
     "compilerOptions": {
-        "target": "es5",
+        "target": "es2018",
         "module": "esnext",
         "strict": true,
         "jsx": "preserve",
@@ -12,6 +12,8 @@
         "strictPropertyInitialization": false,
         "sourceMap": true,
         "baseUrl": ".",
+        "skipLibCheck": true,
+        "forceConsistentCasingInFileNames": true,
         "types": [
             "webpack-env"
         ],
@@ -35,6 +37,7 @@
         "tests/**/*.tsx"
     ],
     "exclude": [
-        "node_modules"
+        "node_modules",
+        "dist"
     ]
 }
