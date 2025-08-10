@@ -1,0 +1,5 @@
+[33mfe2f1cb[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmaster[m[33m)[m docs: add GitHub upload guide and helper script
+[33me223468[m feat: modernize Mimic project with updated dependencies and development tools
+[33md8530ef[m[33m ([m[1;31morigin/master[m[33m, [m[1;31morigin/HEAD[m[33m)[m Update champion-picker.ts (#60)
+[33md61eca6[m :iphone: Update lock in endpoint
+[33m86836fa[m :iphone: Load ddragon version async for proper static data updates
